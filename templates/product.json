@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "ing": { "type": "accordion", "settings": { "heading": "Key Ingredients", "content": "<p>Cold-pressed rose extract, hyaluronic acid, squalane, vitamin E, and jojoba seed oil. Free of parabens, sulfates, phthalates, and synthetic fragrance.</p>" } },
+        "use": { "type": "accordion", "settings": { "heading": "How to Use", "content": "<p>Apply to bare skin or over makeup. Start with a small amount and build to your desired intensity.</p>" } },
+        "ship": { "type": "accordion", "settings": { "heading": "Shipping & Returns", "content": "<p>Ships within 24 hours. Complimentary shipping on orders over $60. Return within 30 days for a full refund.</p>" } }
+      },
+      "block_order": ["ing", "use", "ship"]
+    },
+    "related": { "type": "related-products", "settings": {} }
+  },
+  "order": ["main", "related"]
+}

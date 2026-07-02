@@ -1,0 +1,47 @@
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      {%- if section.settings.eyebrow != blank -%}<div class="eyebrow">{{ section.settings.eyebrow }}</div>{%- endif -%}
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="quote-grid">
+      {%- for block in section.blocks -%}
+        <div class="quote reveal" {{ block.shopify_attributes }}>
+          <p>{{ block.settings.quote }}</p>
+          <div class="who">{{ block.settings.author }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Love Notes" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "From Our Community" }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "This product changed my routine completely." },
+        { "type": "text", "id": "author", "label": "Author", "default": "Happy Customer — Verified Buyer" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "quote", "settings": { "quote": "The Petal Silk Gloss is the only lip product I've repurchased five times. It feels like nothing and looks like everything.", "author": "Amara J. — Verified Buyer" } },
+        { "type": "quote", "settings": { "quote": "My skin has genuinely improved since switching to the Bare Bloom Tint. Makeup that gives back — unheard of.", "author": "Sofía R. — Verified Buyer" } },
+        { "type": "quote", "settings": { "quote": "Everything from the packaging to the scent feels like a little luxury ritual. My daily five minutes of peace.", "author": "Lena K. — Verified Buyer" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,16 @@
+<div class="cart-overlay" data-cart-overlay></div>
+<aside class="cart-drawer" data-cart-drawer role="dialog" aria-modal="true" aria-label="{{ 'cart.general.title' | t }}">
+  <div class="cart-head">
+    <h3>{{ 'cart.general.title' | t }}</h3>
+    <button class="cart-close" data-cart-close aria-label="{{ 'accessibility.close' | t }}">×</button>
+  </div>
+  <div class="cart-items" data-cart-items>
+    {%- comment -%} Rendered client-side by theme.js via /cart.js {%- endcomment -%}
+  </div>
+  <div class="cart-foot">
+    <div class="cart-ship" data-ship-msg></div>
+    <div class="cart-total"><span>{{ 'cart.general.subtotal' | t }}</span><b data-cart-total>{{ cart.total_price | money }}</b></div>
+    <a href="{{ routes.cart_url }}" class="view-cart-link">{{ 'cart.general.view_cart' | t }}</a>
+    <button class="checkout-btn" data-checkout>{{ 'cart.general.checkout' | t }}</button>
+  </div>
+</aside>

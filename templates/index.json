@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "settings": {} },
+    "marquee": {
+      "type": "marquee",
+      "blocks": {
+        "m1": { "type": "item", "settings": { "text": "Dermatologist Tested" } },
+        "m2": { "type": "item", "settings": { "text": "100% Vegan" } },
+        "m3": { "type": "item", "settings": { "text": "Cruelty Free" } },
+        "m4": { "type": "item", "settings": { "text": "Recyclable Packaging" } },
+        "m5": { "type": "item", "settings": { "text": "Made with Rose Extract" } }
+      },
+      "block_order": ["m1", "m2", "m3", "m4", "m5"]
+    },
+    "collections": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": { "type": "collection", "settings": { "title": "Lips" } },
+        "c2": { "type": "collection", "settings": { "title": "Cheeks" } },
+        "c3": { "type": "collection", "settings": { "title": "Skin" } },
+        "c4": { "type": "collection", "settings": { "title": "Eyes" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"]
+    },
+    "featured": { "type": "featured-products", "settings": {} },
+    "story": {
+      "type": "brand-story",
+      "blocks": {
+        "s1": { "type": "stat", "settings": { "stat": "97%", "label": "Naturally derived" } },
+        "s2": { "type": "stat", "settings": { "stat": "0", "label": "Parabens & sulfates" } },
+        "s3": { "type": "stat", "settings": { "stat": "12+", "label": "Clinical studies" } }
+      },
+      "block_order": ["s1", "s2", "s3"]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "q1": { "type": "quote", "settings": { "quote": "The Petal Silk Gloss is the only lip product I've repurchased five times. It feels like nothing and looks like everything.", "author": "Amara J. — Verified Buyer" } },
+        "q2": { "type": "quote", "settings": { "quote": "My skin has genuinely improved since switching to the Bare Bloom Tint. Makeup that gives back — unheard of.", "author": "Sofía R. — Verified Buyer" } },
+        "q3": { "type": "quote", "settings": { "quote": "Everything from the packaging to the scent feels like a little luxury ritual. My daily five minutes of peace.", "author": "Lena K. — Verified Buyer" } }
+      },
+      "block_order": ["q1", "q2", "q3"]
+    },
+    "newsletter": { "type": "newsletter", "settings": {} }
+  },
+  "order": ["hero", "marquee", "collections", "featured", "story", "testimonials", "newsletter"]
+}

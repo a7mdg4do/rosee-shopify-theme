@@ -1,0 +1,42 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "ROSÉE",
+    "theme_version": "1.0.0",
+    "theme_author": "a7mdg4do",
+    "theme_documentation_url": "https://github.com/a7mdg4do/rosee-shopify-theme",
+    "theme_support_url": "https://github.com/a7mdg4do/rosee-shopify-theme/issues"
+  },
+  {
+    "name": "Branding",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo image" },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_background", "label": "Background", "default": "#fff7f9" },
+      { "type": "color", "id": "color_surface", "label": "Surface", "default": "#ffeef3" },
+      { "type": "color", "id": "color_accent", "label": "Accent (pink)", "default": "#d15584" },
+      { "type": "color", "id": "color_primary", "label": "Primary (deep rose)", "default": "#8e2f56" },
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#3d1f2c" }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "range",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "info": "In your store currency. Used for the cart drawer progress bar.",
+        "min": 0,
+        "max": 300,
+        "step": 5,
+        "default": 60
+      }
+    ]
+  }
+]

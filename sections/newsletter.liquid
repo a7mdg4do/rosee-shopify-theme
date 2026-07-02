@@ -1,0 +1,29 @@
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="newsletter reveal">
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.text }}</p>
+      {%- form 'customer', class: 'nl-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <input type="email" name="contact[email]" placeholder="{{ 'sections.newsletter.placeholder' | t }}" required
+               aria-label="{{ 'sections.newsletter.placeholder' | t }}"
+               value="{{ form.email }}">
+        <button type="submit">{{ 'sections.newsletter.submit' | t }}</button>
+        {%- if form.posted_successfully? -%}
+          <span class="nl-success">{{ 'sections.newsletter.success' | t }}</span>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Join The Bloom List" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Early access to launches, member-only shades, and 10% off your first ritual." }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

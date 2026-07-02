@@ -1,0 +1,54 @@
+<section class="section">
+  <div class="container cart-page">
+    <div class="section-head">
+      <h2>{{ 'cart.general.title' | t }}</h2>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="cart-page-form">
+        {%- for item in cart.items -%}
+          <div class="cart-item">
+            <div class="ci-thumb">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 152 | image_tag: loading: 'lazy' }}
+              {%- else -%}
+                <div class="bottle bottle--sm"></div>
+              {%- endif -%}
+            </div>
+            <div class="ci-body">
+              <h4><a href="{{ item.url }}">{{ item.product.title }}</a></h4>
+              {%- unless item.product.has_only_default_variant -%}
+                <div class="ci-shade">{{ item.variant.title }}</div>
+              {%- endunless -%}
+              <div class="ci-row">
+                <div class="ci-qty">
+                  <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | minus: 1 }}" aria-label="{{ 'cart.general.decrease' | t }}">−</a>
+                  <output>{{ item.quantity }}</output>
+                  <a href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity={{ item.quantity | plus: 1 }}" aria-label="{{ 'cart.general.increase' | t }}">+</a>
+                </div>
+                <div class="ci-price">{{ item.final_line_price | money }}</div>
+              </div>
+              <a class="ci-remove" href="{{ routes.cart_change_url }}?line={{ forloop.index }}&quantity=0">{{ 'cart.general.remove' | t }}</a>
+            </div>
+          </div>
+        {%- endfor -%}
+
+        <div class="cart-page-foot">
+          <div class="cart-total"><span>{{ 'cart.general.subtotal' | t }}</span><b>{{ cart.total_price | money }}</b></div>
+          <p class="cart-note">{{ 'cart.general.taxes_note' | t }}</p>
+          <button type="submit" name="checkout" class="checkout-btn">{{ 'cart.general.checkout' | t }}</button>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="cart-empty">
+        <div class="eyebrow">{{ 'cart.general.empty' | t }}</div>
+        <p>{{ 'cart.general.empty_hint' | t }}</p>
+        <a class="btn btn-ghost" href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{ "name": "Cart page", "settings": [] }
+{% endschema %}

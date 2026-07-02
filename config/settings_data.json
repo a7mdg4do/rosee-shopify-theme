@@ -1,0 +1,10 @@
+{
+  "current": {
+    "color_background": "#fff7f9",
+    "color_surface": "#ffeef3",
+    "color_accent": "#d15584",
+    "color_primary": "#8e2f56",
+    "color_text": "#3d1f2c",
+    "free_shipping_threshold": 60
+  }
+}

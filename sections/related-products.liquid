@@ -1,0 +1,27 @@
+<section class="section bg-cream also">
+  <div class="container">
+    <div class="section-head" style="margin-bottom:48px">
+      <div class="eyebrow">{{ section.settings.eyebrow }}</div>
+      <h2>{{ section.settings.heading }}</h2>
+    </div>
+    <div class="prod-grid prod-grid--3">
+      {%- for rec in recommendations.products limit: 3 -%}
+        {% render 'product-card', product: rec, index: forloop.index %}
+      {%- else -%}
+        {%- for product in collections.all.products limit: 3 -%}
+          {% render 'product-card', product: product, index: forloop.index %}
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Related products",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Complete the Ritual" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You May Also Love" }
+  ]
+}
+{% endschema %}

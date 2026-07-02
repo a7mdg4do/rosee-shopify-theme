@@ -1,0 +1,71 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close"
+  },
+  "general": {
+    "breadcrumbs": { "home": "Home" },
+    "404": {
+      "title": "This petal has drifted away",
+      "subtitle": "The page you're looking for doesn't exist — but something beautiful is one click away.",
+      "cta": "Back to Home"
+    },
+    "search": {
+      "title": "Search",
+      "placeholder": "Search products…",
+      "submit": "Search",
+      "no_results": "No results for \"{{ terms }}\". Try another word."
+    }
+  },
+  "sections": {
+    "announcement": { "label": "Announcement" },
+    "header": { "nav_label": "Main navigation", "search": "Search", "account": "Account", "bag": "Bag" },
+    "marquee": { "label": "Brand highlights" },
+    "newsletter": {
+      "placeholder": "Your email address",
+      "submit": "Subscribe",
+      "success": "Welcome ✦ You're on the list."
+    },
+    "footer": { "powered": "Concept Shopify Theme" }
+  },
+  "collections": {
+    "general": {
+      "eyebrow": "Collection",
+      "empty": "No products found in this collection."
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_bag": "Add to Bag",
+      "added_to_bag": "Added to bag ✦",
+      "sold_out": "Sold Out",
+      "on_sale": "Sale",
+      "new": "New",
+      "quantity": "Quantity",
+      "increase_qty": "Increase quantity",
+      "decrease_qty": "Decrease quantity",
+      "description": "Description",
+      "free_shipping_note": "Free shipping over $60",
+      "returns_note": "30-day returns",
+      "vegan_note": "Vegan & cruelty-free"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your Bag",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "view_cart": "View full bag",
+      "remove": "Remove",
+      "increase": "Increase quantity",
+      "decrease": "Decrease quantity",
+      "empty": "Your bag is empty",
+      "empty_hint": "Fill it with something beautiful.",
+      "continue": "Shop Bestsellers",
+      "taxes_note": "Taxes and shipping calculated at checkout.",
+      "error": "Something went wrong. Please try again.",
+      "free_shipping_away": "You're {{ amount }} away from free shipping",
+      "free_shipping_unlocked": "✦ You've unlocked free shipping"
+    }
+  }
+}

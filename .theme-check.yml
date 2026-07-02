@@ -1,0 +1,10 @@
+root: .
+
+MissingTemplate:
+  enabled: true
+
+RequiredLayoutThemeObject:
+  enabled: true
+
+TranslationKeyExists:
+  enabled: true

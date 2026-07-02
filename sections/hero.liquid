@@ -1,0 +1,52 @@
+<section class="hero{% if section.settings.image != blank %} hero--image{% endif %}">
+  <div class="hero-copy">
+    {%- if section.settings.eyebrow != blank -%}
+      <div class="eyebrow">{{ section.settings.eyebrow }}</div>
+    {%- endif -%}
+    <h1>{{ section.settings.heading }}</h1>
+    {%- if section.settings.subheading != blank -%}
+      <p>{{ section.settings.subheading }}</p>
+    {%- endif -%}
+    <div class="hero-cta">
+      {%- if section.settings.cta_primary_label != blank -%}
+        <a class="btn btn-solid" href="{{ section.settings.cta_primary_link | default: routes.all_products_collection_url }}">{{ section.settings.cta_primary_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.cta_secondary_label != blank -%}
+        <a class="btn btn-ghost" href="{{ section.settings.cta_secondary_link }}">{{ section.settings.cta_secondary_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="hero-art">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1200 | image_tag: class: 'hero-img', loading: 'eager', widths: '600, 900, 1200' }}
+    {%- else -%}
+      <div class="petal p1"></div>
+      <div class="petal p2"></div>
+      <div class="petal p3"></div>
+      <div class="hero-orb" data-orb-text="{{ shop.name | upcase }}"></div>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.badge != blank -%}
+    <div class="hero-badge">{{ section.settings.badge }}</div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Clean · Vegan · Cruelty-Free" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Beauty that <em>blooms</em> from within" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "Skin-loving formulas wrapped in rose-petal softness. Discover makeup designed to enhance — never to mask — the glow that is already yours." },
+    { "type": "image_picker", "id": "image", "label": "Hero image (optional — replaces the animated orb)" },
+    { "type": "text", "id": "cta_primary_label", "label": "Primary button label", "default": "Shop Bestsellers" },
+    { "type": "url", "id": "cta_primary_link", "label": "Primary button link" },
+    { "type": "text", "id": "cta_secondary_label", "label": "Secondary button label", "default": "Our Philosophy" },
+    { "type": "url", "id": "cta_secondary_link", "label": "Secondary button link" },
+    { "type": "text", "id": "badge", "label": "Floating badge", "default": "✦ Over 40,000 five-star glow-ups" }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

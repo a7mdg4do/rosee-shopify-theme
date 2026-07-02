@@ -1,0 +1,12 @@
+# Shopify CLI
+.shopify/
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Node (if tooling is added later)
+node_modules/

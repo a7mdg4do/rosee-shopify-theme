@@ -1,0 +1,43 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="{{ routes.root_url }}" style="font-size:24px">{{ shop.name }}</a>
+        {%- if section.settings.blurb != blank -%}
+          <p class="foot-blurb">{{ section.settings.blurb }}</p>
+        {%- endif -%}
+      </div>
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          <h4>{{ block.settings.heading | default: block.settings.menu.title }}</h4>
+          {%- for link in block.settings.menu.links -%}
+            <a href="{{ link.url }}">{{ link.title }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="copyright">
+      © {{ 'now' | date: '%Y' }} {{ shop.name | upcase }} · {{ 'sections.footer.powered' | t }}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "textarea", "id": "blurb", "label": "Brand blurb", "default": "Clean luxury cosmetics, rooted in roses. Designed in Paris, loved everywhere." }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading (optional)" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    }
+  ]
+}
+{% endschema %}

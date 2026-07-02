@@ -1,0 +1,47 @@
+{%- comment -%}
+  Renders a product card.
+  Accepts:
+  - product: {Object} product (may be blank for placeholders in the editor)
+  - index: {Number} position, used to vary the placeholder gradient
+{%- endcomment -%}
+
+{%- assign pi = index | default: 1 | modulo: 4 | plus: 1 -%}
+
+<div class="prod-card reveal">
+  <a class="prod-link" href="{{ product.url | default: '#' }}">
+    <div class="prod-img pi-{{ pi }}">
+      {%- if product.compare_at_price > product.price -%}
+        <span class="tag">{{ 'products.product.on_sale' | t }}</span>
+      {%- elsif product.tags contains 'new' -%}
+        <span class="tag">{{ 'products.product.new' | t }}</span>
+      {%- endif -%}
+      {%- if product.featured_media != blank -%}
+        {{ product.featured_media | image_url: width: 600 | image_tag: loading: 'lazy', widths: '300, 450, 600' }}
+      {%- else -%}
+        <div class="bottle"></div>
+      {%- endif -%}
+    </div>
+    <div class="prod-info">
+      {%- if product.type != blank -%}<div class="type">{{ product.type }}</div>{%- endif -%}
+      <h3>{{ product.title | default: 'Example Product' }}</h3>
+      <div class="price">
+        {%- if product != blank -%}
+          {% render 'price', product: product %}
+        {%- else -%}
+          $24.00
+        {%- endif -%}
+      </div>
+    </div>
+  </a>
+  {%- if product != blank and product.available -%}
+    <div class="prod-actions">
+      <button class="add-btn" data-quick-add data-variant-id="{{ product.selected_or_first_available_variant.id }}">
+        {{ 'products.product.add_to_bag' | t }}
+      </button>
+    </div>
+  {%- elsif product != blank -%}
+    <div class="prod-actions">
+      <button class="add-btn" disabled>{{ 'products.product.sold_out' | t }}</button>
+    </div>
+  {%- endif -%}
+</div>

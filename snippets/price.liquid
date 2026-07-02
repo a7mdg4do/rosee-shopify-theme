@@ -1,0 +1,9 @@
+{%- comment -%}
+  Renders product price with compare-at support.
+  Accepts: product: {Object}
+{%- endcomment -%}
+{%- assign target = product.selected_or_first_available_variant | default: product -%}
+{%- if product.compare_at_price > product.price -%}
+  <s>{{ product.compare_at_price | money }}</s>
+{%- endif -%}
+{{ target.price | default: product.price | money }}

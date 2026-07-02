@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": { "type": "collection", "settings": {} },
+        "c2": { "type": "collection", "settings": {} },
+        "c3": { "type": "collection", "settings": {} },
+        "c4": { "type": "collection", "settings": {} }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"],
+      "settings": { "eyebrow": "Explore", "heading": "All Collections", "text": "" }
+    }
+  },
+  "order": ["main"]
+}

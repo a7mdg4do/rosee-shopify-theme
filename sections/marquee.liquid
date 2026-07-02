@@ -1,0 +1,35 @@
+{%- capture items -%}
+  {%- for block in section.blocks -%}
+    <span {{ block.shopify_attributes }}>{{ block.settings.text }}</span><span aria-hidden="true">✦</span>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="marquee" aria-label="{{ 'sections.marquee.label' | t }}">
+  <div class="marquee-track">{{ items }}{{ items }}</div>
+</div>
+
+{% schema %}
+{
+  "name": "Marquee",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "100% Vegan" }]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Dermatologist Tested" } },
+        { "type": "item", "settings": { "text": "100% Vegan" } },
+        { "type": "item", "settings": { "text": "Cruelty Free" } },
+        { "type": "item", "settings": { "text": "Recyclable Packaging" } },
+        { "type": "item", "settings": { "text": "Made with Rose Extract" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
